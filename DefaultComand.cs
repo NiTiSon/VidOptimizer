@@ -80,7 +80,7 @@ internal class DefaultCommand : Command<DefaultCommand.Settings>
 						fileTask.StopTask();
 						processed++;
 
-						File.Move(tmpFile, info.FullName);
+						File.Move(tmpFile, info.FullName, overwrite: true);
 						File.Delete(tmpFile);
 					}
 					groupTask.StopTask();

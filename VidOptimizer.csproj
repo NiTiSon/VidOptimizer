@@ -20,7 +20,7 @@
 		<Authors>NiTiSon</Authors>
 		<PackageTags>ffmpeg;video;tool</PackageTags>
 		<Description>Handy tool to compress video size.</Description>
-		<Version>1</Version>
+		<Version>1.0.1</Version>
 		<PublishRepositoryUrl>true</PublishRepositoryUrl>
     </PropertyGroup>
 
