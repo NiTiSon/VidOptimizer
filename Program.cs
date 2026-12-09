@@ -1,10 +1,19 @@
-﻿namespace NiTiSon.VidOptimizer;
+﻿using System.Diagnostics.CodeAnalysis;
+using Spectre.Console.Cli;
+
+namespace NiTiSon.VidOptimizer;
 
 internal static class Program
 {
-	private static void Main(string[] args)
+	[UnconditionalSuppressMessage("AOT", "IL3050:Calling members annotated with 'RequiresDynamicCodeAttribute' may break functionality when AOT compiling.",
+		Justification = "<Pending>")]
+	private static int Main(string[] args)
 	{
-		Console.OutputEncoding = System.Text.Encoding.UTF8;
-		Console.WriteLine("Hello World");
+		CommandApp<DefaultCommand> app = new();
+		app.Configure(config =>
+		{
+			//config.AddExample("World", "-c", "2");
+		});
+		return app.Run(args);
 	}
 }
