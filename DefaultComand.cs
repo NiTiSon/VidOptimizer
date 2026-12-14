@@ -28,7 +28,7 @@ internal class DefaultCommand : Command<DefaultCommand.Settings>
 		string[] files = [.. matcher.GetResultsInFullPath(settings.Directory ?? Directory.GetCurrentDirectory())];
 		if (files.Length == 0)
 		{
-			AnsiConsole.MarkupLine($"[red]Not found any files, that satisfy the pattern '{settings.GlobPattern}'.[/]");
+			AnsiConsole.MarkupLine($"[red]Not found any files, that satisfy the pattern '{settings.GlobPattern.EscapeMarkup()}'.[/]");
 			return -1;
 		}
 
@@ -52,7 +52,7 @@ internal class DefaultCommand : Command<DefaultCommand.Settings>
 				{
 					int groupCount = group.Count();
 					int processed = 0;
-					ProgressTask groupTask = ctx.AddTask(group.Key!.Name + Path.DirectorySeparatorChar, autoStart: true, maxValue: groupCount * 100);
+					ProgressTask groupTask = ctx.AddTask(group.Key!.Name.EscapeMarkup() + Path.DirectorySeparatorChar, autoStart: true, maxValue: groupCount * 100);
 
 					foreach (FileInfo info in group)
 					{
