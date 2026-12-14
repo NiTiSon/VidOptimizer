@@ -52,12 +52,12 @@ internal class DefaultCommand : Command<DefaultCommand.Settings>
 				{
 					int groupCount = group.Count();
 					int processed = 0;
-					ProgressTask groupTask = ctx.AddTask(group.Key!.Name.EscapeMarkup() + Path.DirectorySeparatorChar, autoStart: true, maxValue: groupCount * 100);
+					ProgressTask groupTask = ctx.AddTask((group.Key!.Name + Path.DirectorySeparatorChar).EscapeMarkup(), autoStart: true, maxValue: groupCount * 100);
 
 					foreach (FileInfo info in group)
 					{
 						IMediaAnalysis mediaInfo = FFProbe.Analyse(info.FullName);
-						ProgressTask fileTask = ctx.AddTask(info.Name, autoStart: true);
+						ProgressTask fileTask = ctx.AddTask(info.Name.EscapeMarkup(), autoStart: true);
 
 						string format = Path.GetExtension(info.Name);
 						string tmpFile = Path.Combine(tmpDirectory.FullName, Guid.NewGuid().ToString("D") + format);
